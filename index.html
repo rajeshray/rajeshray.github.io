@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PDFReader - Auto Scroll: Read PDFs effortlessly with automatic scrolling. Scan documents, manage your library, and enjoy an ad-free experience.">
+    <title>PDFReader - Auto Scroll | Smart PDF Reading for iOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #007AFF;
+            --primary-dark: #0051D5;
+            --text: #1D1D1F;
+            --text-secondary: #86868B;
+            --bg: #FFFFFF;
+            --bg-light: #F5F5F7;
+            --border: #D2D2D7;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .app-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-size: 24px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .download-button {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 22px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            transition: transform 0.2s, opacity 0.2s;
+            margin-top: 20px;
+        }
+        
+        .download-button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        .download-button:active {
+            transform: translateY(0);
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-subtitle {
+            font-size: 21px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .what-it-does {
+            background: var(--bg-light);
+        }
+        
+        .description {
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .feature-description {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        footer {
+            background: var(--bg-light);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 17px;
+            transition: opacity 0.2s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 60px 20px;
+            }
+            
+            section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <span class="app-icon">📄</span>
+            <h1>PDFReader - Auto Scroll</h1>
+            <p class="tagline">Read PDFs effortlessly with automatic scrolling</p>
+            <a href="https://apps.apple.com/app/pdfreader-auto-scroll/id6755335926" class="download-button" target="_blank" rel="noopener noreferrer">
+                Download on the App Store
+            </a>
+        </div>
+    </header>
+    
+    <section class="what-it-does">
+        <div class="container">
+            <h2 class="section-title">What This App Does</h2>
+            <p class="section-subtitle">
+                PDFReader - Auto Scroll transforms how you read PDF documents on your iPhone and iPad
+            </p>
+            <p class="description">
+                Whether you're reading long documents, research papers, or e-books, our intelligent auto-scroll feature lets you read hands-free at your preferred speed. Import PDFs from your device, scan documents with your camera, organize your library, and enjoy a distraction-free reading experience. Perfect for students, professionals, and anyone who reads PDFs regularly.
+            </p>
+        </div>
+    </section>
+    
+    <section>
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <p class="section-subtitle">
+                Everything you need for seamless PDF reading
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3 class="feature-title">Auto-Scroll Reading</h3>
+                    <p class="feature-description">
+                        Automatically scrolls through PDFs at adjustable speeds. Pause by holding, resume automatically. Perfect for hands-free reading.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📷</span>
+                    <h3 class="feature-title">Document Scanning</h3>
+                    <p class="feature-description">
+                        Scan physical documents directly into PDF format using your device's camera. Quick, easy, and high-quality results.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📁</span>
+                    <h3 class="feature-title">Smart File Management</h3>
+                    <p class="feature-description">
+                        Import PDFs from your device, organize your library, and filter between all files and scanned documents. Keep everything organized.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🔍</span>
+                    <h3 class="feature-title">Quick Search</h3>
+                    <p class="feature-description">
+                        Instantly find any PDF in your library with powerful search functionality. No more scrolling through long lists.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3 class="feature-title">Universal Design</h3>
+                    <p class="feature-description">
+                        Optimized for both iPhone and iPad with adaptive layouts. Enjoy the same great experience on any iOS device.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">File Details & Sharing</h3>
+                    <p class="feature-description">
+                        View comprehensive file information including size, page count, and date added. Share PDFs easily with others.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">👑</span>
+                    <h3 class="feature-title">Premium Experience</h3>
+                    <p class="feature-description">
+                        Upgrade to Premium for a completely ad-free experience. One-time lifetime purchase, no subscriptions.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">Page Navigation</h3>
+                    <p class="feature-description">
+                        Track your reading progress with current page indicators. Navigate through documents with ease and precision.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.notion.so/Privacy-Policy-2ded58b5463080a18c96f2ba8acc977a?source=copy_link" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="https://www.notion.so/Terms-Conditions-2ded58b5463080608affc9bf91e66ac8?source=copy_link" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            </div>
+            <p class="footer-text">
+                © 2025 PDFReader - Auto Scroll. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    
+</body>
+</html>
+
