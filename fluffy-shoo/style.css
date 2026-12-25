@@ -1,0 +1,113 @@
+/* Fluffy Shoo. The colours and letters of the game. Everything is on this site: nothing loads from elsewhere. */
+@font-face { font-family: Shoo; src: url(pics/shoo_sans_medium.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Shoo; src: url(pics/shoo_sans_bold.ttf); font-weight: 700; font-display: swap; }
+
+:root {
+	color-scheme: only light;        /* browsers must not darken the page by themselves */
+	--ink: #231a4a;
+	--cream: #fff6e3;
+	--soft: #f5e2b3;
+	--sun: #ffd43b;
+	--grass: #7ccd55;
+	--hedge: #3c8a35;
+	--red: #f04a36;
+	--plain: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* Cream to look at. Safari takes the plain colour under it for the strip behind the phone's clock. */
+body { background: var(--sun) linear-gradient(var(--cream), var(--cream)); color: var(--ink); font: 400 1.125rem/1.6 var(--plain); }
+h1, h2, h3, .big { font-family: Shoo, var(--plain); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.1em; }
+a:focus-visible { outline: 4px solid var(--red); outline-offset: 4px; border-radius: 6px; }
+img { display: block; max-width: 100%; height: auto; }
+section { max-width: 66rem; margin: 0 auto; padding: 4.5rem 1.25rem 0; }
+
+/* ---------- the first page: a morning you can touch ---------- */
+
+.morning {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: min(100svh, 58rem);
+	padding: clamp(1.5rem, 5svh, 3.5rem) 1.25rem 0;
+	overflow: hidden;
+	text-align: center;
+	background: linear-gradient(#ffd43b, #ffe58a 70%);
+}
+.sun {
+	position: absolute; left: 22%; top: 5rem; width: 12rem; height: 12rem; margin: -6rem; border-radius: 50%;
+	background: #fff7cc4d; box-shadow: 0 0 0 3rem #fff7cc4d, 0 0 0 6rem #fff7cc4d;
+}
+.morning h1 { position: relative; width: min(78vw, 25rem, 42svh); min-width: 15rem; }
+.lead { position: relative; margin-top: 1rem; max-width: 24ch; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem); }
+.stores { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.4rem; padding: 0; list-style: none; }
+.stores li {
+	padding: 0.55rem 1.3rem 0.65rem; border-radius: 1.4rem; background: var(--cream); box-shadow: 0 5px 0 #d8c48d;
+	font: 700 1.15rem/1.25 Shoo, var(--plain);
+}
+.stores small { display: block; font: 400 0.95rem/1.3 Shoo, var(--plain); }
+
+.grass {
+	position: relative; flex: 1; align-self: stretch; min-height: 21rem; margin: 3.5rem -1.25rem 0; cursor: pointer; touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+	background: var(--grass); border-radius: 50% 50% 0 0 / 3.2rem 3.2rem 0 0;
+}
+.grass::before {
+	content: ""; position: absolute; z-index: -1; left: -10%; right: 35%; top: -2.2rem; height: 8rem;
+	background: #9adb78; border-radius: 50% 50% 0 0 / 5rem 5rem 0 0;
+}
+.sheep { --wide: 5rem; position: absolute; left: calc(var(--x, 0) * 1%); top: calc(var(--y, 0) * 1%); width: 0; height: 0; pointer-events: none; transition: transform 0.36s cubic-bezier(0.3, 0.6, 0.4, 1); }
+.sheep img { position: absolute; bottom: 0; left: 50%; width: var(--wide); max-width: none; margin-left: calc(var(--wide) / -2); transform: scaleX(var(--face, 1)); }
+.sheep.hop img { animation: hop 0.18s 2 cubic-bezier(0.3, 0, 0.7, 1); }
+.sheep.pop img { animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.ring { position: absolute; width: 1rem; height: 1rem; margin: -0.5rem; border-radius: 50%; border: 0.35rem solid #fff; pointer-events: none; animation: ring 0.45s ease-out forwards; }
+@keyframes hop { 50% { transform: translateY(-34%) scaleX(var(--face, 1)); } }
+@keyframes pop { 0% { transform: scale(calc(1.45 * var(--face, 1)), 1.45); } }
+@keyframes ring { to { transform: scale(13); opacity: 0; border-width: 0.05rem; } }
+.say { position: absolute; left: 0; right: 0; top: 1.3rem; padding: 0 1.5rem; font: 700 1.2rem/1.3 Shoo, var(--plain); text-wrap: balance; pointer-events: none; }   /* at the top: phone browsers cover the bottom */
+
+/* ---------- how it works ---------- */
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2rem; padding: 0; list-style: none; }
+.steps img { width: 100%; max-width: 21rem; aspect-ratio: 10 / 13; object-fit: cover; object-position: 50% 48%; border-radius: 1.75rem; box-shadow: 0 8px 0 #e6d5a6; }
+.steps h3 { margin-top: 1.4rem; font-size: 1.45rem; }
+.steps p { margin-top: 0.3rem; max-width: 32ch; }
+
+/* ---------- the six sheep ---------- */
+
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1rem; margin-top: 2rem; padding: 0; list-style: none; text-align: center; }
+.six li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.six img { width: calc(var(--size) * 4.7rem); }
+.six b { margin-top: 0.6rem; font: 700 1.2rem/1.3 Shoo, var(--plain); }
+@media (min-width: 48rem) { .six { grid-template-columns: repeat(6, auto); } .six img { width: calc(var(--size) * 5.6rem); } }
+
+section > p { margin-top: 0.75rem; max-width: 56ch; text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.facts li { padding: 0.5rem 1.15rem 0.6rem; border-radius: 1.4rem; background: var(--soft); }
+
+/* ---------- privacy and help ---------- */
+
+.top { background: var(--sun); }
+.top a { display: block; max-width: 44rem; margin: 0 auto; padding: 0.9rem 1.25rem; }
+.top img { width: 7.5rem; }
+.text { max-width: 44rem; margin: 0 auto; padding: 2.75rem 1.25rem 0; }
+.text h1 { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3rem); }
+.text h2 { margin-top: 2.4rem; font-size: 1.45rem; }
+.text p { margin-top: 0.6rem; max-width: 62ch; text-wrap: pretty; }
+.text .big { margin-top: 1.4rem; font-size: 1.35rem; line-height: 1.4; }
+.when { opacity: 0.85; }
+
+footer { width: min(100% - 2.5rem, 63.5rem); margin: 5rem auto 0; padding: 1.5rem 0 2.5rem; border-top: 3px solid var(--soft); display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+footer a, .text a { padding: 0.35rem 0; }
+a[href^="mailto:"] { font-family: var(--plain); }         /* our own letters have no @ */
+
+@media (prefers-reduced-motion: reduce) {
+	.sheep { transition-duration: 0.2s; }
+	.sheep.hop img, .sheep.pop img { animation: none; }
+	.ring { display: none; }
+}

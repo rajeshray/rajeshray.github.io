@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluffy Shoo</title>
+<meta name="description" content="Tap the grass and the sheep run away. A small sheep puzzle for Android and iPhone, with a new field every day.">
+<meta name="theme-color" content="#ffd43b">
+<link rel="canonical" href="https://rajeshray.github.io/fluffy-shoo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fluffy Shoo">
+<meta property="og:description" content="Tap the grass and the sheep run away. A small sheep puzzle with a new field every day.">
+<meta property="og:url" content="https://rajeshray.github.io/fluffy-shoo/">
+<meta property="og:image" content="https://rajeshray.github.io/fluffy-shoo/pics/link.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fluffy Shoo in wool letters above six sheep, from a small white one to a big black one with a crown">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="pics/icon.png">
+<link rel="apple-touch-icon" href="pics/icon.png">
+<link rel="preload" href="pics/shoo_sans_bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="field.js" defer></script>
+</head>
+<body>
+
+<header class="morning">
+	<div class="sun"></div>
+	<h1><img src="pics/logo.svg" width="1000" height="680" alt="Fluffy Shoo"></h1>
+	<p class="lead big">A small sheep puzzle with a new field every day.</p>
+	<ul class="stores">
+		<li>App Store <small>coming soon</small></li>
+		<li>Google Play <small>coming soon</small></li>
+	</ul>
+	<div class="grass" id="grass" aria-hidden="true">
+		<div class="sheep" data-size="1" style="--x: 16; --y: 52"><img src="pics/sheep_1.png" alt=""></div>
+		<div class="sheep" data-size="2" style="--x: 34; --y: 77"><img src="pics/sheep_2.png" alt=""></div>
+		<div class="sheep" data-size="1" style="--x: 54; --y: 47"><img src="pics/sheep_1.png" alt=""></div>
+		<div class="sheep" data-size="3" style="--x: 80; --y: 63"><img src="pics/sheep_3.png" alt=""></div>
+		<div class="sheep" data-size="2" style="--x: 63; --y: 83"><img src="pics/sheep_2.png" alt=""></div>
+		<p class="say" id="say"></p>
+	</div>
+</header>
+
+<main>
+<section>
+	<h2>How it works</h2>
+	<ol class="steps">
+		<li>
+			<img src="pics/run.jpg" width="720" height="1280" loading="lazy" alt="Arrows show five sheep running away from the spot a finger touches">
+			<h3>Tap the grass</h3>
+			<p>The sheep run away from your finger. Hold to see where they will go, let go to shoo them.</p>
+		</li>
+		<li>
+			<img src="pics/bump.jpg" width="720" height="1280" loading="lazy" alt="One orange sheep is about to run into another orange sheep">
+			<h3>Two the same make one bigger</h3>
+			<p>Bump two sheep of the same size together. The bigger one is worth three times the wool.</p>
+		</li>
+		<li>
+			<img src="pics/barn.jpg" width="720" height="1280" loading="lazy" alt="A big pink sheep walks into the barn and brings 27 wool">
+			<h3>Get them home</h3>
+			<p>You start with 15 taps. Every sheep in the barn gives you wool and a tap or two back.</p>
+		</li>
+	</ol>
+</section>
+
+<section>
+	<h2>Six kinds of sheep</h2>
+	<ul class="six">
+		<li><img src="pics/sheep_1.png" style="--size: 0.79" alt=""><b>Lamb</b>1 wool</li>
+		<li><img src="pics/sheep_2.png" style="--size: 0.88" alt=""><b>Fluff</b>3 wool</li>
+		<li><img src="pics/sheep_3.png" style="--size: 0.97" alt=""><b>Woolly</b>9 wool</li>
+		<li><img src="pics/sheep_4.png" style="--size: 1.08" alt=""><b>Cloud</b>27 wool</li>
+		<li><img src="pics/sheep_5.png" style="--size: 1.19" alt=""><b>Yeti</b>81 wool</li>
+		<li><img src="pics/sheep_6.png" style="--size: 1.32" alt=""><b>Black sheep</b>243 wool</li>
+	</ul>
+</section>
+
+<section>
+	<h2>One field a day</h2>
+	<p>Everyone in the world gets the same field. Try it as often as you like and send your result to a friend. Tomorrow there is a new one.</p>
+	<ul class="facts">
+		<li>Free</li>
+		<li>No ads</li>
+		<li>No account</li>
+		<li>Works without internet</li>
+	</ul>
+</section>
+</main>
+
+<footer>
+	<a href="privacy/">Privacy policy</a>
+	<a href="help/">Help and contact</a>
+</footer>
+
+</body>
+</html>
