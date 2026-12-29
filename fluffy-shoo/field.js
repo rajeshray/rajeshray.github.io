@@ -133,3 +133,7 @@
 		shoo(e.clientX - box.left, e.clientY - box.top);
 	});
 })();
+
+// Apple has no page for every country at once: the link in the page needs one that has the game (India).
+// An iPhone opens its own App Store with the link without a country, and gets the right one by itself.
+if (/iPhone|iPod/.test(navigator.userAgent)) document.getElementById("appstore").href = "https://apps.apple.com/app/id6852237340";

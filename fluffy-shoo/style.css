@@ -46,10 +46,13 @@ section { max-width: 66rem; margin: 0 auto; padding: 4.5rem 1.25rem 0; }
 .morning h1 { position: relative; width: min(78vw, 25rem, 42svh); min-width: 15rem; }
 .lead { position: relative; margin-top: 1rem; max-width: 24ch; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem); }
 .stores { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.4rem; padding: 0; list-style: none; }
-.stores li {
-	padding: 0.55rem 1.3rem 0.65rem; border-radius: 1.4rem; background: var(--cream); box-shadow: 0 5px 0 #d8c48d;
+.stores a {
+	display: block; text-decoration: none; padding: 0.55rem 1.3rem 0.65rem; border-radius: 1.4rem; background: var(--cream); box-shadow: 0 5px 0 #d8c48d;
 	font: 700 1.15rem/1.25 Shoo, var(--plain);
 }
+.stores a:hover { background: #fff; }
+.stores a:active { transform: translateY(4px); box-shadow: 0 1px 0 #d8c48d; }
+.stores a:focus-visible { border-radius: 1.4rem; }
 .stores small { display: block; font: 400 0.95rem/1.3 Shoo, var(--plain); }
 
 .grass {
